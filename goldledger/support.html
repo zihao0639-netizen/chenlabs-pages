@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金簿 · 帮助与支持</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --soft: #F6EFE6;
+      --border: #EDE3D5;
+      --text: #2F2A25;
+      --muted: #7A7067;
+      --gold: #B8893E;
+      --gold-text: #7D5717;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1F1B17;
+        --soft: #2A241E;
+        --border: #3D3225;
+        --text: #F5EFE6;
+        --muted: #ADA193;
+        --gold: #D8B26A;
+        --gold-text: #D8B26A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      line-height: 1.72;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: 0.01em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--gold-text);
+    }
+    p, li {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    p:last-child, ul:last-child li:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    a { color: var(--gold-text); overflow-wrap: anywhere; }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">金簿 · 本地攒金手账</div>
+      <h1>帮助与支持</h1>
+      <p class="meta">适用于 iPhone 和 iPad 手动参考价版</p>
+    </header>
+    <section>
+      <h2>换手机前要保存哪些东西？</h2>
+      <p>回到「我的账本」，在「设置 → 换手机」制作换机文件。文件未加密，请私下传到装有新版金簿的新手机，选「从备份文件恢复」。核对流水、金额、目标和小票后再清理旧机。渠道报价、工具和隐私偏好需另设。</p>
+      <p>普通 JSON 只有照片文件名，无法单独还原图片。PDF 不能导入账本。覆盖恢复可能删除不再使用的本机照片，请先检查确认页。重复追加同一份 CSV 会重复记账。</p>
+    </section>
+    <section>
+      <h2>怎么设置价格和核对估值？</h2>
+      <p>在「总览 → 调整」手填参考价。价格没变时，勾选相应的原价核对开关并点「应用」，实物与 ETF 分别记录核对日期。实物估值按折纯克重计算，预计回收值还会扣除统一折价。工具里的品类折价仅用于试算。ETF 请只记录同一只产品，所有份额共用一个参考单价。</p>
+    </section>
+    <section>
+      <h2>为什么不能按某一件首饰卖出？</h2>
+      <p>金簿按品类算平均成本，卖出时按比例扣减折纯克重。名称是备注。补录时按交易日期和同日录入顺序结转，可卖数量会为后续已记的卖出预留余额。</p>
+    </section>
+    <section>
+      <h2>联系开发者</h2>
+      <p>请注明 App 版本、iOS 版本和复现步骤。请勿发送账本、未遮挡的票据、验证码或密码。</p>
+      <p id="contact">联系邮箱：<a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a></p>
+    </section>
+    <footer><a href="privacy.html">隐私政策与数据说明</a></footer>
+  </main>
+</body>
+</html>

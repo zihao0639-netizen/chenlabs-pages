@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金簿 · 隐私政策与数据说明</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --soft: #F6EFE6;
+      --border: #EDE3D5;
+      --text: #2F2A25;
+      --muted: #7A7067;
+      --gold: #B8893E;
+      --gold-text: #7D5717;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1F1B17;
+        --soft: #2A241E;
+        --border: #3D3225;
+        --text: #F5EFE6;
+        --muted: #ADA193;
+        --gold: #D8B26A;
+        --gold-text: #D8B26A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      line-height: 1.72;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: 0.01em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--gold-text);
+    }
+    p, li {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    p:last-child, ul:last-child li:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    a { color: var(--gold-text); overflow-wrap: anywhere; }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">纯离线本地记账 · 零账号 · 零追踪</div>
+      <h1>《金簿》隐私政策与数据说明</h1>
+      <p class="meta">适用于金簿 iOS 1.6.1 手动参考价版 · 更新于 2026 年 12 月 14 日</p>
+    </header>
+
+    <section>
+      <h2>1. 记录存在哪儿</h2>
+      <p>流水、目标、参考价、比价记录、偏好和附加的照片保存在本机。桌面与锁屏小组件从本机共享容器读取克重、目标和含费均价。隐藏金额后不再共享均价，开启隐私锁后不再共享真实账本摘要。系统决定组件刷新时间。</p>
+      <p>《金簿》不需要注册或登录账号，不设自建云端服务器，不上传你的账本或照片，也不接入任何第三方广告、统计或行为追踪 SDK。</p>
+    </section>
+
+    <section>
+      <h2>2. 智能识图与文字解析</h2>
+      <p>拍照或从相册选择价签、小票、质保单或电子订单截图时，文字识别完全由苹果设备本地的 Apple Vision 离线引擎在设备端完成；粘贴的订单或短信文字也在本机解析，绝不上传任何服务器。</p>
+    </section>
+
+    <section>
+      <h2>3. 数据保留与删除</h2>
+      <p>账本与照片仅保存在你的设备上。你可以随时通过以下方式自主管理或删除数据：</p>
+      <ul>
+        <li>在流水列表中左滑或点开记录，逐条删除单笔流水及其对应附件照片；</li>
+        <li>在设置页使用 JSON 备份覆盖当前账本，系统会自动清理无引用的孤立照片；</li>
+        <li>直接卸载 App，即可清除全部本机应用数据与照片附件；</li>
+        <li>你主动导出的 JSON、CSV 或 PDF 档案副本存放在你选择的路径，由你本人保管与删除。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 备份与导出</h2>
+      <p>如果你在手机系统设置中开启了 iCloud 整机备份，应用内的账本与照片可能随整机系统备份一同保存（受苹果系统隐私机制保护）。</p>
+      <p>当你主动导出 换机文件、普通 JSON 备份、CSV 表格、晒图卡或 A4 私人档案 PDF 时，文件去向完全由你在系统分享/存储面板中指定。换机文件含流水、参考价、攒金目标和小票照片。普通 JSON 只保存流水、参考价和照片文件名。这两种文件均未加密，不含工具和隐私设置。PDF 可含照片和金额，CSV 包含流水及金额。分享前请检查内容和接收方。</p>
+    </section>
+
+    <section>
+      <h2>5. 手动参考价</h2>
+      <p>参考价由你手动填写或从备份读取，金簿不向行情供应商发出请求，也不会自动更新价格。</p>
+    </section>
+
+    <section>
+      <h2>6. 系统权限用途说明</h2>
+      <ul>
+        <li><strong>相机权限</strong>：仅当你在记账页点击「拍价签」拍摄实物标签或小票时请求，不用于其他用途。</li>
+        <li><strong>照片选择</strong>：采用系统隐私照片选择器（PhotosPicker），应用仅能读取你明确点选的那 1–3 张图片，无需授予全库相册读取权限。</li>
+        <li><strong>面容 ID / 设备密码</strong>：仅当你开启「账本隐私锁」时用于本地解锁确认，生物特征数据由系统安全隔区处理，应用无法获取。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. 隐私与支持</h2>
+      <p>如需反馈问题或申请删除你主动提供的支持材料，请访问<a href="support.html">金簿帮助与支持</a>，或发送邮件至 <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>。请勿附上完整账本、小票原图或设备密码。</p>
+      <p>本页面与支持页托管在 GitHub Pages 静态网页服务上；你通过浏览器访问时，托管平台可能按其隐私条款记录常规访问日志。若你主动发送支持邮件，收件人仅将你的邮箱地址、正文与附件用于定位和回复问题，你可随时来信要求删除往来邮件记录。</p>
+    </section>
+
+    <footer>
+      《金簿》仅作个人日常生活克重与工费整理手账工具，不提供投资建议。
+    </footer>
+  </main>
+</body>
+</html>
