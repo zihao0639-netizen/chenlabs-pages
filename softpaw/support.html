@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软爪手账 · 帮助与支持</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --soft: #FFF2E4;
+      --border: #F0E1D2;
+      --text: #2F241E;
+      --muted: #7D6E65;
+      --accent: #FF7A45;
+      --accent-text: #C44D20;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181513;
+        --card: #24201D;
+        --soft: #322923;
+        --border: #3D332B;
+        --text: #F5F0EB;
+        --muted: #B7ABA2;
+        --accent: #FF8D5C;
+        --accent-text: #FFA370;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(16px, 5vw, 40px) 16px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header, section {
+      margin-bottom: 14px;
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    header { border-top: 3px solid var(--accent); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: var(--accent-text);
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+
+    p, ul { margin: 0 0 8px; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-inline-start: 1.25em; }
+    li + li { margin-top: 6px; }
+
+    .meta, footer {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-underline-offset: 0.18em;
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">软爪手账 · 纯本地科学养宠手账</span>
+      <h1>帮助与支持</h1>
+      <p class="meta">适用于 iPhone 与 iPad（iOS 17 及以上）</p>
+    </header>
+
+    <section>
+      <h2>如何退出演示模式并建立自己的毛孩子档案？</h2>
+      <p>首次打开 App 会进入无损演示模式，内有 4 只示例宠物。在「今日」页顶部点「建我的宠」，保存后就会进入真实档案。也可以点左上角的宠物切换胶囊，选择「创建我的毛孩子（退出示例）」。</p>
+      <p>已有档案时，点顶部的「回真实档案」，或在左上角菜单选「切换到真实档案」。回到真实档案后，可在同一个菜单切换宠物。演示数据和真实档案各自独立，切换时互不覆盖。</p>
+    </section>
+
+    <section>
+      <h2>拍粮袋识别不准或包装没标代谢能怎么办？</h2>
+      <p>「拍粮袋」可以离线提取包装上标注的代谢能，支持 <code>kcal/kg</code>、<code>kcal/100g</code>、<code>kJ/100g</code> 和 <code>MJ/kg</code>。如果包装未标代谢能，应用会按粗蛋白、粗脂肪、粗纤维、粗灰分和水分，用改良 Atwater 公式估算。</p>
+      <p>如果拍照识别不准，也可以从相册选图，或粘贴商品详情页的成分文字。请对照包装核对数值和单位，必要时手动修改，再点「确认填入」。</p>
+    </section>
+
+    <section>
+      <h2>换粮过程中毛孩子轻微软便怎么办？</h2>
+      <p>在「换粮」页进行中的计划里，点「本阶段顺延 +1 天」或「本阶段顺延 +2 天」。计划会维持当前新旧粮比例，并自动重排后续日程。计划总时长最多 30 天。若出现持续水便、呕吐或拒食，请及时就医。</p>
+    </section>
+
+    <section>
+      <h2>如何备份、换机，或从微信小程序迁移档案？</h2>
+      <p>点右上角齿轮进入「设置与数据主权」，选择「导出本地 JSON 备份（真实档案）」。在新设备上进入同一页面，点「导入 JSON 备份（支持微信小程序版）」，选中文件后确认覆盖。微信小程序版《宠物喂养助手》导出的 v1 单宠或多宠 JSON 也可直接导入。</p>
+      <p><strong>JSON 备份未加密，也不含自定义头像图片。</strong>请妥善保管文件，换机后可从相册重新选择头像。</p>
+    </section>
+
+    <section>
+      <h2>收不到提醒或桌面小组件没立刻更新怎么办？</h2>
+      <p>先在 iPhone 或 iPad 的系统设置中确认已允许软爪手账发送通知，再到 App 的「设置与数据主权」检查「开启本地通知总开关」和所需提醒。演示模式下不会发送实际提醒。</p>
+      <p>多宠家庭可以在主屏幕长按小组件，选「编辑小组件」，然后指定要显示的宠物。未指定时会跟随 App 当前宠物。刷新时机由 iOS 系统调度，修改后可能需要等一会儿才会显示。</p>
+    </section>
+
+    <section id="contact">
+      <h2>联系开发者</h2>
+      <p>请发送邮件至 <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>，并注明 App 版本、iOS 版本、设备型号和复现步骤。请勿发送无关隐私材料。</p>
+    </section>
+
+    <footer><a href="privacy.html">隐私政策与数据说明</a></footer>
+  </main>
+</body>
+</html>

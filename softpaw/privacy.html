@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软爪手账 · 隐私政策与数据说明</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --soft: #FFF2E4;
+      --border: #F0E1D2;
+      --text: #2F241E;
+      --muted: #7D6E65;
+      --accent: #FF7A45;
+      --accent-text: #C44D20;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181513;
+        --card: #24201D;
+        --soft: #322923;
+        --border: #3D332B;
+        --text: #F5F0EB;
+        --muted: #B7ABA2;
+        --accent: #FF8D5C;
+        --accent-text: #FFA370;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(16px, 5vw, 40px) 16px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header, section {
+      margin-bottom: 14px;
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    header { border-top: 3px solid var(--accent); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: var(--accent-text);
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+
+    p, ul { margin: 0 0 8px; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-inline-start: 1.25em; }
+    li + li { margin-top: 6px; }
+
+    .meta, footer {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-underline-offset: 0.18em;
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">纯本地离线 · 零账号 · 零广告 · 零追踪</span>
+      <h1>隐私政策与数据说明</h1>
+      <p class="meta">适用于软爪手账 iOS 1.0.0（iPhone 与 iPad） · 更新于 2026 年 12 月 15 日</p>
+    </header>
+
+    <section>
+      <h2>数据存储在哪里</h2>
+      <p>最多 10 只宠物的档案，以及体重记录、分餐打卡、换粮计划、周期护理记录、提醒偏好和自定义头像，都保存在你的设备上。软爪手账无需注册或登录账号，没有自建云端服务器，不上传宠物档案或照片，也不接入第三方广告、统计或追踪 SDK。</p>
+      <p>小号和中号桌面小组件（Small / Medium）通过本机 App Group 共享容器读取展示摘要，包括昵称、品种、内置头像标识、今日喂量和分餐进度、当前换粮进度、最多 2 项已启用护理事项的到期倒计时或逾期状态，以及演示模式状态。护理事项不足 2 项时，摘要还会包含称重状态。摘要也包含用于切换展示对象的宠物标识，以及摘要的生成日期。刷新时机由 iOS 系统调度。</p>
+      <p>保存自定义头像时，应用也会在本机共享容器内写入缩小的头像副本。此版本的小组件显示内置头像。</p>
+    </section>
+
+    <section>
+      <h2>拍粮袋本机离线识图（Apple Vision）</h2>
+      <p>拍摄或从相册选择宠物主粮包装背面的图片后，应用使用 Apple Vision 在设备端离线识别代谢能或营养成分保证值。粘贴的成分文字也在本机解析。应用不上传图片或文字，也不保存粮袋原图。识别结果和改良 Atwater 估算值由你核对确认后才会填入。</p>
+    </section>
+
+    <section>
+      <h2>数据保留与删除</h2>
+      <ul>
+        <li>可在应用内逐条删除称重记录或护理项，也可删除单个宠物档案（至少保留 1 只）。</li>
+        <li>更换或删除真实档案的自定义头像并保存，或确认导入备份并覆盖档案后，应用会自动清理本机不再被引用的头像文件。</li>
+        <li>在系统中选择「删除 App」即可清除本机应用数据。你主动导出的 JSON 备份和分享海报由你自行保管与删除。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>备份、导出与微信小程序迁移</h2>
+      <p>如果你在系统设置里开启了 iCloud 整机备份，本机宠物档案和头像可能随系统备份一起保存。</p>
+      <p>你主动导出的 JSON 备份包含真实宠物档案、称重历史、分餐打卡、换粮与护理记录及提醒设置。<strong>备份未加密，也不含自定义头像图片文件。</strong>分享或跨设备传输前，请核对文件内容和接收方。</p>
+      <p>应用可导入软爪手账 iOS 备份，也兼容微信小程序版《宠物喂养助手》（v1）导出的单宠或多宠 JSON 备份。覆盖当前真实档案前，应用会弹窗请你确认。喂养和换粮高清海报通过系统分享面板保存或分享。</p>
+    </section>
+
+    <section>
+      <h2>系统权限用途说明</h2>
+      <ul>
+        <li><strong>相机权限</strong>仅在你点击「拍粮袋」拍摄主粮包装背面的成分表时请求，仅用于本机离线识字。</li>
+        <li><strong>照片选择（PhotosPicker）</strong>使用 iOS 隐私照片选择器。更换宠物头像或选择粮袋图片识字时，应用只能读取你明确点选的单张图片，无需全库相册权限。</li>
+        <li><strong>本地通知权限（可选）</strong>仅在你主动开启本地提醒时请求。喂饭、每周称重、换粮进度与护理到期提醒均在本机排程，无需远程推送服务器。拒绝通知权限仍可正常使用喂养计算、记录与换粮等核心功能。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>科学喂养与非医疗免责说明</h2>
+      <p>犬猫热量采用 WSAVA 通用能量公式作为起始估算，个体需求差异约为犬 ±30%、猫 ±50%。异宠喂量按健康、已断奶个体的参考比例估算。护理提醒仅作日常周期备忘，不构成兽医诊断、治疗或用药剂量建议。</p>
+      <p>如果宠物出现拒食、持续水便、呕吐、精神萎靡或异常掉秤，请及时就医。</p>
+    </section>
+
+    <section>
+      <h2>隐私咨询与托管说明</h2>
+      <p>如需反馈隐私问题，请访问<a href="support.html">软爪手账帮助与支持</a>，或发送邮件至 <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>。请勿发送无关隐私文件。</p>
+      <p>本页和支持页由 GitHub Pages 提供静态网页托管。你通过浏览器访问时，托管方可能按其隐私条款记录常规访问日志，例如访客 IP 地址。</p>
+      <p>如果你主动发邮件求助，收件人仅将你的邮箱地址和邮件内容用于排查问题与回复。你可随时来信要求删除往来邮件记录。</p>
+    </section>
+
+    <footer>喂养估算与护理提醒仅供日常养宠参考。</footer>
+  </main>
+</body>
+</html>
