@@ -98,51 +98,139 @@
       margin-top: 20px;
       text-align: center;
     }
+    .language-switch {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .language-switch a {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .language-switch [aria-current="true"] { background: var(--soft); }
+    [data-language] + [data-language] { margin-top: 24px; }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <span class="badge">软爪手账 · 纯本地科学养宠手账</span>
-      <h1>帮助与支持</h1>
-      <p class="meta">适用于 iPhone 与 iPad（iOS 17 及以上）</p>
-    </header>
+    <nav class="language-switch" aria-label="语言 / Language">
+      <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <span aria-hidden="true">/</span>
+      <a href="?lang=en" lang="en" hreflang="en">English</a>
+    </nav>
+    <div lang="zh-CN" data-language="zh">
+      <header>
+        <span class="badge">软爪手账 · 纯本地科学养宠手账</span>
+        <h1>帮助与支持</h1>
+        <p class="meta">适用于 iPhone 与 iPad（iOS 17 及以上）</p>
+      </header>
 
-    <section>
-      <h2>如何退出演示模式并建立自己的毛孩子档案？</h2>
-      <p>首次打开 App 会进入无损演示模式，内有 4 只示例宠物。在「今日」页顶部点「建我的宠」，保存后就会进入真实档案。也可以点左上角的宠物切换胶囊，选择「创建我的毛孩子（退出示例）」。</p>
-      <p>已有档案时，点顶部的「回真实档案」，或在左上角菜单选「切换到真实档案」。回到真实档案后，可在同一个菜单切换宠物。演示数据和真实档案各自独立，切换时互不覆盖。</p>
-    </section>
+      <section>
+        <h2>如何退出演示模式并建立自己的毛孩子档案？</h2>
+        <p>首次打开 App 会进入无损演示模式，内有 4 只示例宠物。在「今日」页顶部点「建我的宠」，保存后就会进入真实档案。也可以点左上角的宠物切换胶囊，选择「创建我的毛孩子（退出示例）」。</p>
+        <p>已有档案时，点顶部的「回真实档案」，或在左上角菜单选「切换到真实档案」。回到真实档案后，可在同一个菜单切换宠物。演示数据和真实档案各自独立，切换时互不覆盖。</p>
+      </section>
 
-    <section>
-      <h2>拍粮袋识别不准或包装没标代谢能怎么办？</h2>
-      <p>「拍粮袋」可以离线提取包装上标注的代谢能，支持 <code>kcal/kg</code>、<code>kcal/100g</code>、<code>kJ/100g</code> 和 <code>MJ/kg</code>。如果包装未标代谢能，应用会按粗蛋白、粗脂肪、粗纤维、粗灰分和水分，用改良 Atwater 公式估算。</p>
-      <p>如果拍照识别不准，也可以从相册选图，或粘贴商品详情页的成分文字。请对照包装核对数值和单位，必要时手动修改，再点「确认填入」。</p>
-    </section>
+      <section>
+        <h2>拍粮袋识别不准或包装没标代谢能怎么办？</h2>
+        <p>「拍粮袋」可以离线提取包装上标注的代谢能，支持 <code>kcal/kg</code>、<code>kcal/100g</code>、<code>kJ/100g</code> 和 <code>MJ/kg</code>。如果包装未标代谢能，应用会按粗蛋白、粗脂肪、粗纤维、粗灰分和水分，用改良 Atwater 公式估算。</p>
+        <p>如果拍照识别不准，也可以从相册选图，或粘贴商品详情页的成分文字。请对照包装核对数值和单位，必要时手动修改，再点「确认填入」。</p>
+      </section>
 
-    <section>
-      <h2>换粮过程中毛孩子轻微软便怎么办？</h2>
-      <p>在「换粮」页进行中的计划里，点「本阶段顺延 +1 天」或「本阶段顺延 +2 天」。计划会维持当前新旧粮比例，并自动重排后续日程。计划总时长最多 30 天。若出现持续水便、呕吐或拒食，请及时就医。</p>
-    </section>
+      <section>
+        <h2>换粮过程中毛孩子轻微软便怎么办？</h2>
+        <p>在「换粮」页进行中的计划里，点「本阶段顺延 +1 天」或「本阶段顺延 +2 天」。计划会维持当前新旧粮比例，并自动重排后续日程。计划总时长最多 30 天。若出现持续水便、呕吐或拒食，请及时就医。</p>
+      </section>
 
-    <section>
-      <h2>如何备份、换机，或从微信小程序迁移档案？</h2>
-      <p>点右上角齿轮进入「设置与数据主权」，选择「导出本地 JSON 备份（真实档案）」。在新设备上进入同一页面，点「导入 JSON 备份（支持微信小程序版）」，选中文件后确认覆盖。微信小程序版《宠物喂养助手》导出的 v1 单宠或多宠 JSON 也可直接导入。</p>
-      <p><strong>JSON 备份未加密，也不含自定义头像图片。</strong>请妥善保管文件，换机后可从相册重新选择头像。</p>
-    </section>
+      <section>
+        <h2>如何备份、换机，或从微信小程序迁移档案？</h2>
+        <p>点右上角齿轮进入「设置与数据主权」，选择「导出本地 JSON 备份（真实档案）」。在新设备上进入同一页面，点「导入 JSON 备份（支持微信小程序版）」，选中文件后确认覆盖。微信小程序版《宠物喂养助手》导出的 v1 单宠或多宠 JSON 也可直接导入。</p>
+        <p><strong>JSON 备份未加密，也不含自定义头像图片。</strong>请妥善保管文件，换机后可从相册重新选择头像。</p>
+      </section>
 
-    <section>
-      <h2>收不到提醒或桌面小组件没立刻更新怎么办？</h2>
-      <p>先在 iPhone 或 iPad 的系统设置中确认已允许软爪手账发送通知，再到 App 的「设置与数据主权」检查「开启本地通知总开关」和所需提醒。演示模式下不会发送实际提醒。</p>
-      <p>多宠家庭可以在主屏幕长按小组件，选「编辑小组件」，然后指定要显示的宠物。未指定时会跟随 App 当前宠物。刷新时机由 iOS 系统调度，修改后可能需要等一会儿才会显示。</p>
-    </section>
+      <section>
+        <h2>收不到提醒或桌面小组件没立刻更新怎么办？</h2>
+        <p>先在 iPhone 或 iPad 的系统设置中确认已允许软爪手账发送通知，再到 App 的「设置与数据主权」检查「开启本地通知总开关」和所需提醒。演示宠物不会发送实际提醒，真实宠物已排程的提醒仍会继续发送。请切回真实档案修改提醒设置。</p>
+        <p>多宠家庭可以在主屏幕长按小组件，选「编辑小组件」，然后指定要显示的宠物。未指定时会跟随 App 当前宠物。刷新时机由 iOS 系统调度，修改后可能需要等一会儿才会显示。</p>
+      </section>
 
-    <section id="contact">
-      <h2>联系开发者</h2>
-      <p>请发送邮件至 <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>，并注明 App 版本、iOS 版本、设备型号和复现步骤。请勿发送无关隐私材料。</p>
-    </section>
+      <section id="contact">
+        <h2>联系开发者</h2>
+        <p>请发送邮件至 <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>，并注明 App 版本、iOS 版本、设备型号和复现步骤。请勿发送无关隐私材料。</p>
+      </section>
 
-    <footer><a href="privacy.html">隐私政策与数据说明</a></footer>
+      <section>
+        <h2>如何删除数据？</h2>
+        <p>可在 App 内删除称重记录、护理项或宠物档案（至少保留一只宠物）。在 iOS 中选择「删除 App」可清除本机应用数据，已导出的 JSON 文件需另外删除。软爪手账在本机离线运行，护理记录与喂养估算仅供参考，不用于兽医诊断。</p>
+      </section>
+
+      <footer><a href="privacy.html">隐私政策与数据说明</a></footer>
+    </div>
+    <div lang="en" data-language="en">
+      <header>
+        <span class="badge">SoftPaw · Offline feeding and care journal</span>
+        <h1>Help and Support</h1>
+        <p class="meta">For iPhone and iPad running iOS 17 or later</p>
+      </header>
+
+      <section>
+        <h2>How do I set up my own pet?</h2>
+        <p>SoftPaw opens in Demo Mode with four sample pets. On the Today tab, tap <strong>Create my pet profile</strong> and save your pet to switch to your own profiles. You can also tap the pet switcher at the top left and create a profile from there.</p>
+        <p>If you already have a profile, choose <strong>Return to my pets</strong> at the top of Today or in the pet switcher. Use that same menu to switch pets. Demo pets and your own records are stored separately.</p>
+      </section>
+
+      <section>
+        <h2>What if my food label is hard to scan or has no calorie value?</h2>
+        <p>Scan Food Label reads energy values offline, including <code>kcal/kg</code>, <code>kcal/100g</code>, <code>kJ/100g</code>, and <code>MJ/kg</code>. To convert <code>kcal/cup</code>, the app also needs the weight of one cup. When energy information is missing, SoftPaw can estimate it using modified Atwater factors and the percentages of crude protein, fat, fiber, ash, and moisture.</p>
+        <p>Try a clearer photo from your library or paste the nutrition label text. Verify the numbers and units against the package. Correct the result before tapping <strong>Use Energy</strong>.</p>
+      </section>
+
+      <section>
+        <h2>Can I pause a food switch?</h2>
+        <p>During a switch, tap <strong>Hold 1 Day</strong> or <strong>Hold 2 Days</strong> to keep the current mix and move the remaining steps back. A plan can span up to 30 days. SoftPaw is not a veterinary diagnostic tool. Contact your veterinarian if your pet has persistent watery stools, vomits, or refuses food.</p>
+      </section>
+
+      <section>
+        <h2>How do I back up or transfer my records?</h2>
+        <p>Open <strong>Settings &amp; Backup</strong> from the gear icon and tap <strong>Export My Profiles (JSON)</strong>. On the new device, open the same screen, choose <strong>Import JSON Backup</strong>, then select the file and confirm the restore. SoftPaw also imports supported single-pet and multi-pet V1 JSON backups from the Pet Feeding Assistant WeChat Mini Program.</p>
+        <p>SoftPaw stores your records locally and works offline. <strong>JSON backups are unencrypted and do not include custom avatar images.</strong> Keep backups somewhere safe. On a new device, you can pick an avatar photo again.</p>
+      </section>
+
+      <section>
+        <h2>How do I delete my records?</h2>
+        <p>Delete individual weigh-ins, care tasks, or pet profiles in the app. Keep at least one pet profile, or use Delete App in iOS to remove all local app data. Delete exported backups separately wherever you saved them.</p>
+      </section>
+
+      <section>
+        <h2>Why are reminders missing or widgets out of date?</h2>
+        <p>Check whether iOS allows notifications for SoftPaw. Then open <strong>Settings &amp; Backup</strong> and check the master switch and individual reminders. Demo pets send no notifications. Scheduled reminders for your own pets continue while you explore Demo Mode. Switch back to your profiles to change reminder settings.</p>
+        <p>Touch and hold the Home Screen widget and choose <strong>Edit Widget</strong> to select a pet. With no pet selected, the widget follows the active profile in the app. iOS controls refresh timing. If the widget shows an older snapshot, open SoftPaw to refresh it.</p>
+      </section>
+
+      <section id="contact-en">
+        <h2>Contact the developer</h2>
+        <p>Email <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a> with your app version, iOS version, device model, and steps to reproduce the issue. Please leave out unrelated private information.</p>
+      </section>
+
+      <footer><a href="privacy.html?lang=en">Privacy Policy and Your Data</a></footer>
+    </div>
   </main>
+  <script>
+    const requested = new URLSearchParams(location.search).get('lang');
+    const preferred = navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh';
+    const language = requested === 'en' || requested === 'zh' ? requested : preferred;
+    document.querySelectorAll('[data-language]').forEach(section => {
+      section.hidden = section.dataset.language !== language;
+    });
+    document.querySelector('.language-switch a[href="?lang=' + language + '"]').setAttribute('aria-current', 'true');
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+    if (language === 'en') document.title = document.querySelector('[data-language="en"] h1').textContent + ' · SoftPaw';
+  </script>
 </body>
 </html>

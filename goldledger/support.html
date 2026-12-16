@@ -97,10 +97,28 @@
       color: var(--muted);
       font-size: 13px;
     }
+
+    .language-picker { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .language-picker a {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .language-picker a[aria-current="true"] { background: var(--soft); border-color: var(--gold); }
+    article:not([hidden]) + article { margin-top: 28px; }
   </style>
 </head>
 <body>
   <main class="wrap">
+    <nav class="language-picker" aria-label="语言 / Language">
+      <a href="#zh" lang="zh-CN">中文</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+    <article id="zh" lang="zh-CN">
     <header>
       <div class="badge">金簿 · 本地攒金手账</div>
       <h1>帮助与支持</h1>
@@ -125,6 +143,76 @@
       <p id="contact">联系邮箱：<a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a></p>
     </section>
     <footer><a href="privacy.html">隐私政策与数据说明</a></footer>
+    </article>
+    <article id="en" lang="en">
+      <header>
+        <div class="badge">GoldLedger · Offline gold journal</div>
+        <h1>Help and Support</h1>
+        <p class="meta">For GoldLedger on iPhone and iPad</p>
+      </header>
+      <section>
+        <h2>How do I move to a new device?</h2>
+        <p>In My Ledger, go to Settings and choose Create Transfer File. Send the file privately to your new device. In GoldLedger, choose Restore from Backup, then Device-Transfer File. Verify your records, amounts, goal, and receipts before clearing the old device. Set up dealer quotes, tools, and privacy preferences again on the new device.</p>
+        <p>Transfer packages and standard JSON backups are unencrypted. Anyone with a copy can read its contents. Standard JSON includes photo filenames, so restoring it on its own cannot recover photos. Check the restore preview because replacing a ledger can remove local photos that are no longer referenced.</p>
+        <p>Check the display currency when restoring an older backup. GoldLedger leaves the amounts as entered, without exchange-rate conversion. Appending a CSV twice creates duplicate records. A4 PDF archives are for viewing or printing.</p>
+      </section>
+      <section>
+        <h2>How do I update prices and check values?</h2>
+        <p>In Overview, tap Adjust and enter your reference prices. If a price is unchanged, mark it as checked before tapping Apply. GoldLedger records separate review dates for physical gold and ETFs. Estimates for physical gold use fine gold weight and deduct your ledger-wide buyback deduction for the estimated buyback value. Category deductions apply in the calculator. Record shares for one ETF because all ETF entries use a shared reference price and cost basis.</p>
+      </section>
+      <section>
+        <h2>How are sales matched to purchases?</h2>
+        <p>GoldLedger calculates average cost by category and deducts fine gold weight proportionally when you record a sale. An item name is a note. Backdated trades are processed by date, then by entry order on the same day. The available quantity accounts for sales already recorded for later dates.</p>
+      </section>
+      <section>
+        <h2>Where is my data, and how can I delete it?</h2>
+        <p>Your ledger, preferences, and receipt photos are stored on your device. GoldLedger works offline and does not upload your data. Apple’s iCloud device backup may include your ledger and photos if you have enabled it. iOS schedules widget updates, so changes to your ledger or privacy settings may take time to appear on a widget.</p>
+        <p>Delete individual entries and attachments from Records, replace your ledger from a JSON backup, or delete the app to remove its local data. You manage exported copies and system backups from the locations and settings where you stored them.</p>
+      </section>
+      <section>
+        <h2>Contact the developer</h2>
+        <p>Include your app version, iOS version, and the steps to reproduce the problem. Keep private ledgers, unredacted receipts, verification codes, and passwords out of your message.</p>
+        <p>Email <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>.</p>
+      </section>
+      <footer>
+        <p>GoldLedger is for personal recordkeeping and does not provide investment advice.</p>
+        <a href="privacy.html?lang=en">Privacy Policy</a>
+      </footer>
+    </article>
   </main>
+  <script>
+    (() => {
+      const links = document.querySelectorAll(".language-picker a");
+      const originalTitle = document.title;
+      const page = new URL(location.href);
+      const query = page.searchParams.get("lang");
+      const hash = page.hash.slice(1);
+      const supported = language => language === "en" || language === "zh";
+      const preferred = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "zh";
+
+      function showLanguage(language) {
+        document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+        document.title = language === "en" ? "GoldLedger Help and Support" : originalTitle;
+        for (const link of links) {
+          const active = link.hash === "#" + language;
+          document.querySelector(link.hash).hidden = !active;
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      }
+
+      for (const link of links) {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          const language = link.hash.slice(1);
+          showLanguage(language);
+          page.searchParams.set("lang", language);
+          page.hash = "";
+          history.replaceState(null, "", page);
+        });
+      }
+      showLanguage(supported(query) ? query : supported(hash) ? hash : preferred);
+    })();
+  </script>
 </body>
 </html>

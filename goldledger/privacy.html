@@ -97,10 +97,28 @@
       color: var(--muted);
       font-size: 13px;
     }
+
+    .language-picker { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .language-picker a {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .language-picker a[aria-current="true"] { background: var(--soft); border-color: var(--gold); }
+    article:not([hidden]) + article { margin-top: 28px; }
   </style>
 </head>
 <body>
   <main class="wrap">
+    <nav class="language-picker" aria-label="语言 / Language">
+      <a href="#zh" lang="zh-CN">中文</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+    <article id="zh" lang="zh-CN">
     <header>
       <div class="badge">纯离线本地记账 · 零账号 · 零追踪</div>
       <h1>《金簿》隐私政策与数据说明</h1>
@@ -158,6 +176,86 @@
     <footer>
       《金簿》仅作个人日常生活克重与工费整理手账工具，不提供投资建议。
     </footer>
+    </article>
+    <article id="en" lang="en">
+      <header>
+        <div class="badge">Offline ledger · No account · No tracking</div>
+        <h1>GoldLedger Privacy Policy</h1>
+        <p class="meta">For GoldLedger 1.6.1 on iPhone and iPad · Updated December 16, 2026</p>
+      </header>
+      <section>
+        <h2>1. Where your data lives</h2>
+        <p>Your transactions, goals, reference prices, dealer quotes, preferences, and attached photos are stored on your device. GoldLedger works entirely offline. It has no accounts, servers for your ledger, ads, analytics, or third-party tracking SDKs. It never uploads your ledger or photos.</p>
+        <p>Home Screen and Lock Screen widgets read gold weight, goal progress, and average cost including fees from a shared container on your device. Hide Amounts stops sharing average cost. Turning on Privacy Lock stops sharing the real ledger summary. iOS controls when widgets refresh, so a widget may briefly show its previous snapshot after a change.</p>
+      </section>
+      <section>
+        <h2>2. Receipt recognition and pasted text</h2>
+        <p>Apple Vision reads the price tags, receipts, certificates, and order screenshots you capture or select entirely on your device. Text you paste from an order or message is also processed locally. No images or parsed text are uploaded.</p>
+      </section>
+      <section>
+        <h2>3. Retention and deletion</h2>
+        <p>To remove an individual transaction and its attachments, swipe to delete it or open it in Records. Restoring a JSON backup replaces the current ledger and removes unreferenced local photos. Delete the app from your device to remove its app data and stored photos.</p>
+        <p>Delete exported copies from the locations where you saved or shared them. Copies in a device backup are managed through your device backup settings.</p>
+      </section>
+      <section>
+        <h2>4. Backups and exports</h2>
+        <p>If iCloud Backup is enabled, iOS may include your ledger and photos in your device backup. This is an Apple system feature governed by your backup settings.</p>
+        <p>You choose where to save or send exports. Device-transfer packages contain transactions, reference prices, the display currency, your goal, and receipt photos. Standard JSON backups include transactions, reference prices, the display currency, and photo filenames. Both formats are unencrypted, so anyone with a copy can read the information they contain. Tool settings and privacy preferences are excluded.</p>
+        <p>CSV exports include transaction amounts. A4 PDF archives can include amounts and photos. Check what each export contains before sharing it and keep private copies in a secure place.</p>
+      </section>
+      <section>
+        <h2>5. Reference prices</h2>
+        <p>Reference prices come from your entries or backups. The app never requests market quotes or updates prices automatically.</p>
+      </section>
+      <section>
+        <h2>6. Device permissions</h2>
+        <ul>
+          <li><strong>Camera.</strong> The app requests access when you choose to photograph a tag, receipt, or item.</li>
+          <li><strong>Photos.</strong> Apple’s photo picker gives GoldLedger access to the images you select.</li>
+          <li><strong>Face ID or device passcode.</strong> Privacy Lock uses Apple’s local authentication. The app does not receive biometric data.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>7. Privacy and support</h2>
+        <p>For help or to request deletion of anything you sent to support, visit <a href="support.html?lang=en">GoldLedger Support</a> or email <a href="mailto:chenlabs.app@outlook.com">chenlabs.app@outlook.com</a>. Keep full ledgers, unredacted receipts, and device credentials out of support messages.</p>
+        <p>GitHub Pages hosts this policy and the support page and may record routine visit logs under its own privacy terms. When you email us, we use your address, message, and attachments to investigate and respond. You can ask us to delete the correspondence.</p>
+      </section>
+      <footer>GoldLedger is for personal weight and expense recordkeeping. It does not provide investment advice.</footer>
+    </article>
   </main>
+  <script>
+    (() => {
+      const links = document.querySelectorAll(".language-picker a");
+      const originalTitle = document.title;
+      const page = new URL(location.href);
+      const query = page.searchParams.get("lang");
+      const hash = page.hash.slice(1);
+      const supported = language => language === "en" || language === "zh";
+      const preferred = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "zh";
+
+      function showLanguage(language) {
+        document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+        document.title = language === "en" ? "GoldLedger Privacy Policy" : originalTitle;
+        for (const link of links) {
+          const active = link.hash === "#" + language;
+          document.querySelector(link.hash).hidden = !active;
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      }
+
+      for (const link of links) {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          const language = link.hash.slice(1);
+          showLanguage(language);
+          page.searchParams.set("lang", language);
+          page.hash = "";
+          history.replaceState(null, "", page);
+        });
+      }
+      showLanguage(supported(query) ? query : supported(hash) ? hash : preferred);
+    })();
+  </script>
 </body>
 </html>
